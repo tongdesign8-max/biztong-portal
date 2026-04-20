@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+:root {
+  /* ===== TONO Brand System — Blue Primary ===== */
+  --bg: #ffffff;
+  --bg-sub: #f5f7fa;
+  --bg-dark: #1a1a1a;
+  --text: #1a1a1a;
+  --text-sub: #555;
+  --text-muted: #999;
+  --line: #e0e4e8;
+  --line-light: #edf0f4;
+
+  /* Point color — TONO Blue */
+  --blue: #2b6cb0;
+  --blue-hover: #225a94;
+  --blue-light: #edf4fb;
+  --blue-pale: #9bb8d3;
+
+  /* Sub accent — TONO Red (보조용) */
+  --red: #e5202e;
+  --red-light: #fef2f2;
+
+  /* Status */
+  --green: #009a5b;
+  --orange: #f57c00;
+
+  /* Shared aliases for tailwind @theme */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: #ffffff;
+  --primary: var(--blue);
+  --primary-hover: var(--blue-hover);
+  --primary-light: var(--blue-light);
+  --secondary: var(--bg-sub);
+  --muted: var(--text-sub);
+  --muted-light: var(--text-muted);
+  --border: var(--line);
+  --success: var(--green);
+  --warning: var(--orange);
+  --danger: var(--red);
+  --accent-gradient: linear-gradient(135deg, #2b6cb0 0%, #4a90d9 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+}
+
+* { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+/* ===== Layout ===== */
+.container-md { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+.container-lg { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+@media (min-width: 768px) {
+  .container-md, .container-lg { padding: 0 40px; }
+}
+
+/* ===== Nav ===== */
+.nav-bar { background: var(--bg-dark); height: 56px; }
+.nav-link { font-size: 14px; color: rgba(255,255,255,.65); font-weight: 500; transition: color .2s; }
+.nav-link:hover { color: #fff; }
+
+/* ===== Buttons — 블루 통일 ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; transition: all .2s; cursor: pointer; border: none; }
+.btn-lg { padding: 14px 32px; border-radius: 14px; font-size: 16px; }
+.btn-md { padding: 10px 24px; border-radius: 12px; font-size: 14px; }
+.btn-sm { padding: 8px 18px; border-radius: 10px; font-size: 13px; }
+
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-blue:hover { background: var(--blue-hover); }
+.btn-dark { background: var(--bg-dark); color: #fff; }
+.btn-dark:hover { background: #333; }
+.btn-white { background: #fff; color: var(--text); }
+.btn-white:hover { background: var(--bg-sub); }
+.btn-outline { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+.btn-outline:hover { background: var(--blue); color: #fff; }
+.btn-outline-w { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4); }
+.btn-outline-w:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+.btn-ghost { background: var(--bg-sub); color: var(--text-sub); }
+.btn-ghost:hover { background: var(--line-light); color: var(--text); }
+
+/* ===== Sections ===== */
+.sec { padding: 80px 0; }
+@media (min-width: 768px) { .sec { padding: 110px 0; } }
+.sec-dark { background: var(--bg-dark); color: #fff; }
+.sec-gray { background: var(--bg-sub); }
+.sec-white { background: #fff; }
+
+/* ===== Cards ===== */
+.card { background: #fff; border-radius: 20px; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(0,0,0,.06); }
+.card-flat { background: #fff; border-radius: 20px; overflow: hidden; }
+
+/* ===== Typography ===== */
+.t-xl { font-size: 34px; font-weight: 800; line-height: 1.2; letter-spacing: -.03em; }
+.t-lg { font-size: 26px; font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
+.t-md { font-size: 21px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.t-sm { font-size: 17px; font-weight: 700; line-height: 1.4; }
+.t-body { font-size: 15px; line-height: 1.7; color: var(--text-sub); }
+.t-body-lg { font-size: 17px; line-height: 1.6; color: var(--text-sub); }
+@media (min-width: 768px) {
+  .t-xl { font-size: 48px; }
+  .t-lg { font-size: 36px; }
+  .t-md { font-size: 26px; }
+  .t-body { font-size: 16px; }
+  .t-body-lg { font-size: 20px; }
+}
+
+/* ===== Tags & Chips ===== */
+.tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+.chip { display: inline-flex; align-items: center; padding: 5px 16px; border-radius: 100px; font-size: 12px; font-weight: 700; }
+
+/* ===== Tabs — 블루 인디케이터 ===== */
+.tab { position: relative; padding: 13px 0; font-size: 15px; font-weight: 600; color: var(--text-muted); transition: color .2s; cursor: pointer; background: none; border: none; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--text); }
+.tab.active::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--blue); border-radius: 2px; }
+
+/* ===== Checkbox — 블루 ===== */
+.check { width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; transition: all .2s; cursor: pointer; flex-shrink: 0; }
+.check.on { border-color: var(--blue); background: var(--blue); }
+
+/* ===== Progress — 블루 ===== */
+.prog { height: 6px; background: var(--line-light); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; background: var(--blue); transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+/* ===== Accent line ===== */
+.accent-line { width: 36px; height: 4px; background: var(--blue); border-radius: 2px; }
+
+/* ===== Emoji sizes ===== */
+.emoji-xl { font-size: 64px; line-height: 1; }
+.emoji-lg { font-size: 48px; line-height: 1; }
+.emoji-md { font-size: 36px; line-height: 1; }
+.emoji-sm { font-size: 28px; line-height: 1; }
+
+/* ===== Scroll Reveal ===== */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .08s; }
+.reveal-delay-2 { transition-delay: .16s; }
+.reveal-delay-3 { transition-delay: .24s; }
+.reveal-delay-4 { transition-delay: .32s; }
+.reveal-delay-5 { transition-delay: .40s; }
+
+/* ===== Micro animations ===== */
+.option-enter { animation: fadeUp .25s ease-out; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.chat-bubble { animation: bubbleIn .3s ease-out; }
+@keyframes bubbleIn { from { opacity: 0; transform: translateY(12px) scale(.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.typing-dot { animation: bounce 1.4s infinite; }
+.typing-dot:nth-child(2) { animation-delay: .2s; }
+.typing-dot:nth-child(3) { animation-delay: .4s; }
+@keyframes bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-4px); } }
+.progress-fill { transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+/* gradient text */
+.gradient-text { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
